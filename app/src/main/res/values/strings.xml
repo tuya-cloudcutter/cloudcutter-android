@@ -87,4 +87,19 @@
 	<string name="work_state_title">Current state</string>
 	<string name="work_title">Configuring the device</string>
 	<string name="yes">Yes</string>
+
+	<string name="dump_action_delete">Delete dump</string>
+	<string name="dump_action_share">Share dump</string>
+	<string name="dump_delete_error">Couldn\'t delete the dump.</string>
+	<string name="dump_delete_text">Delete \"%1$s\"?\n\nThis will permanently remove the dump, profile and log files.</string>
+	<string name="dump_delete_title">Delete dump</string>
+	<string name="dump_empty">No dumps yet.\n\nRun Lightleak on a device to create a flash dump. It will appear here.</string>
+	<string name="dump_item_details">%1$s • %2$s • %3$s</string>
+	<string name="dump_share_error">Couldn\'t share the dump files.</string>
+	<string name="profile_list_note">Only Lightleak profiles are supported. Classic profiles are not implemented yet.</string>
+
+	<plurals name="dump_item_files">
+		<item quantity="one">%d file</item>
+		<item quantity="other">%d files</item>
+	</plurals>
 </resources>

@@ -16,8 +16,10 @@ class ProfileListViewModel @Inject constructor(
 ) : DataViewModel<List<ProfileBase>>() {
 
 	override suspend fun loadDataImpl(): List<ProfileBase> {
+		// Classic profiles are not implemented yet, so only show Lightleak ones.
 		return profileRepository.getProfiles()
-			.sortedBy { "${5 - it.type.ordinal} ${it.name} ${it.subName}" }
+			.filter { it.type == ProfileBase.Type.LIGHTLEAK }
+			.sortedBy { "${it.name} ${it.subName}" }
 	}
 
 	fun onProfileClicked(profile: ProfileBase) {
