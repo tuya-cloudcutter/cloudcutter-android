@@ -55,6 +55,7 @@
 	<string name="message_type_info">Note</string>
 	<string name="message_type_success">Success!</string>
 	<string name="message_type_warning">Warning</string>
+	<string name="message_warning_wifi_scan_empty">Wi-Fi scans keep returning no results.\n\nMake sure Location services are enabled and the required permissions are granted. Android also limits how often apps may scan for networks, so results can take a moment to appear.</string>
 	<string name="no">No</string>
 	<string name="ok">OK</string>
 	<string name="permission_denied_text">You have denied one or more required permissions to the app.\n\nPlease open Android settings and grant the permissions manually.</string>
