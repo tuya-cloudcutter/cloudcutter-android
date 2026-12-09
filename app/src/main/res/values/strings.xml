@@ -57,8 +57,12 @@
 	<string name="message_type_warning">Warning</string>
 	<string name="no">No</string>
 	<string name="ok">OK</string>
-	<string name="permission_denied_text">You have denied one or more required permissions to the app.\n\nPlease open Android settings and grant the permissions manually.</string>
+	<string name="permission_continue">Continue</string>
+	<string name="permission_denied_text">You have denied one or more required permissions to the app.\n\nPlease grant them in the app settings to continue.</string>
 	<string name="permission_denied_title">Permissions denied</string>
+	<string name="permission_open_settings">Open settings</string>
+	<string name="permission_rationale_text">Cloudcutter needs access to Location (and Nearby devices on Android 13 and newer) to scan for Wi-Fi networks and connect to the device.\n\nLocation services must also be turned on in the system settings.</string>
+	<string name="permission_rationale_title">Permissions required</string>
 	<string name="profile_info_title">Current profile</string>
 	<string name="profile_type_classic">Classic</string>
 	<string name="profile_type_lightleak">Lightleak</string>
