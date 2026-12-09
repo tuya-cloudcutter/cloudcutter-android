@@ -4,8 +4,11 @@
 
 package io.github.cloudcutter.ui.base
 
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,9 +36,11 @@ abstract class BaseFragment<B : ViewBinding>(
 	protected val activity: MainViewModel by activityViewModels()
 	val log = FileLogger(name = null, className = this::class.java.simpleName)
 
-	private lateinit var permissionLauncher: ActivityResultLauncher<String>
-	private var neededPermissions: List<String>? = null
-	private var askedPermission: String? = null
+	private lateinit var permissionLauncher: ActivityResultLauncher<Array<String>>
+	private var pendingPermissions: List<String> = emptyList()
+	private var permissionsRunning = false
+	private var permissionsHandled = false
+	private var openedSettings = false
 
 	override fun onCreateView(
 		inflater: LayoutInflater,
@@ -52,33 +57,21 @@ abstract class BaseFragment<B : ViewBinding>(
 		vm.navCommand.observe(viewLifecycleOwner) {
 			findNavController().navigate(it)
 		}
-		permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-			val permission = askedPermission ?: return@registerForActivityResult
-			if (isGranted) {
-				// ask for remaining permissions
-				neededPermissions?.filterNot { it == permission }?.toTypedArray()?.let {
-					requirePermissions(*it)
-				}
+		permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+			val remaining = pendingPermissions.filterNot(::isPermissionGranted)
+			if (remaining.isEmpty()) {
+				handlePermissionsGranted()
 				return@registerForActivityResult
 			}
-
-			if (shouldShowRequestPermissionRationale(permission)) {
-				// denied temporarily, just ask again
-				neededPermissions?.toTypedArray()?.let {
-					requirePermissions(*it)
-				}
-				return@registerForActivityResult
+			pendingPermissions = remaining
+			// The user denied at least one permission. If the system still
+			// allows showing a rationale, explain why it's needed; otherwise
+			// it was denied permanently and only the app settings can help.
+			if (remaining.any { shouldShowRequestPermissionRationale(it) }) {
+				showPermissionRationaleDialog()
+			} else {
+				showPermissionDeniedDialog()
 			}
-
-			// permanently denied - show a dialog with explanation
-			MaterialAlertDialogBuilder(requireContext())
-				.setTitle(R.string.permission_denied_title)
-				.setMessage(R.string.permission_denied_text)
-				.setPositiveButton(R.string.ok, null)
-				.setOnDismissListener {
-					navigateUp()
-				}
-				.show()
 		}
 	}
 
@@ -88,20 +81,96 @@ abstract class BaseFragment<B : ViewBinding>(
 
 	protected open suspend fun onPermissionsGranted() {}
 
-	protected fun requirePermissions(vararg permissions: String?) {
-		neededPermissions = permissions.filterNotNull().filter {
-			ContextCompat.checkSelfPermission(
-				requireContext(),
-				it,
-			) == PackageManager.PERMISSION_DENIED
+	override fun onResume() {
+		super.onResume()
+		// Coming back from the app settings screen - continue the flow if
+		// the missing permissions have been granted in the meantime.
+		if (!openedSettings) return
+		openedSettings = false
+		if (pendingPermissions.all(::isPermissionGranted)) {
+			handlePermissionsGranted()
+		} else {
+			showPermissionDeniedDialog()
 		}
-		if (neededPermissions?.isEmpty() != false) {
-			lifecycleScope.launch {
-				onPermissionsGranted()
-			}
+	}
+
+	protected fun requirePermissions(vararg permissions: String?) {
+		pendingPermissions = permissions.filterNotNull().filterNot(::isPermissionGranted)
+		if (pendingPermissions.isEmpty()) {
+			handlePermissionsGranted()
 			return
 		}
-		askedPermission = neededPermissions?.firstOrNull() ?: return
-		permissionLauncher.launch(askedPermission)
+		if (permissionsRunning) return
+		permissionsRunning = true
+
+		// Explain the request first, but only when the system tells us that
+		// the user needs a rationale (i.e. the permission was denied before).
+		if (pendingPermissions.any { shouldShowRequestPermissionRationale(it) }) {
+			showPermissionRationaleDialog()
+		} else {
+			requestPermissions()
+		}
 	}
+
+	private fun requestPermissions() {
+		permissionLauncher.launch(pendingPermissions.toTypedArray())
+	}
+
+	private fun handlePermissionsGranted() {
+		if (permissionsHandled) return
+		permissionsHandled = true
+		permissionsRunning = false
+		lifecycleScope.launch {
+			onPermissionsGranted()
+		}
+	}
+
+	private fun showPermissionRationaleDialog() {
+		if (!isAdded) return
+		MaterialAlertDialogBuilder(requireContext())
+			.setTitle(R.string.permission_rationale_title)
+			.setMessage(R.string.permission_rationale_text)
+			.setPositiveButton(R.string.permission_continue) { _, _ ->
+				requestPermissions()
+			}
+			.setNegativeButton(R.string.cancel) { _, _ ->
+				navigateUp()
+			}
+			.setOnCancelListener {
+				navigateUp()
+			}
+			.show()
+	}
+
+	private fun showPermissionDeniedDialog() {
+		if (!isAdded) return
+		MaterialAlertDialogBuilder(requireContext())
+			.setTitle(R.string.permission_denied_title)
+			.setMessage(R.string.permission_denied_text)
+			.setPositiveButton(R.string.permission_open_settings) { _, _ ->
+				openAppSettings()
+			}
+			.setNegativeButton(R.string.cancel) { _, _ ->
+				navigateUp()
+			}
+			.setOnCancelListener {
+				navigateUp()
+			}
+			.show()
+	}
+
+	private fun openAppSettings() {
+		openedSettings = true
+		startActivity(
+			Intent(
+				Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+				Uri.fromParts("package", requireContext().packageName, null),
+			)
+		)
+	}
+
+	private fun isPermissionGranted(permission: String) = ContextCompat.checkSelfPermission(
+		requireContext(),
+		permission,
+	) == PackageManager.PERMISSION_GRANTED
 }
