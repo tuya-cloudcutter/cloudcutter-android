@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) Kuba Szczodrzyński 2026-12-9.
+  -->
+
+<paths>
+	<external-files-path
+		name="dumps"
+		path="." />
+	<files-path
+		name="dumps_internal"
+		path="." />
+</paths>

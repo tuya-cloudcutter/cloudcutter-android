@@ -17,6 +17,12 @@
 		tools:layout="@layout/device_list_fragment" />
 
 	<fragment
+		android:id="@+id/menu_dumps"
+		android:name="io.github.cloudcutter.ui.dump.DumpListFragment"
+		android:label="@string/title_dumps"
+		tools:layout="@layout/dump_list_fragment" />
+
+	<fragment
 		android:id="@+id/menu_profiles"
 		android:name="io.github.cloudcutter.ui.profile.ProfileListFragment"
 		android:label="@string/title_profiles"
