@@ -29,6 +29,10 @@ class ProfileListFragment : BaseFragment<ProfileListFragmentBinding>({ inflater,
 
 		b.vm = vm
 
+		b.bruteForce.setOnClickListener {
+			vm.onBruteForceClicked()
+		}
+
 		b.list.addItemDecoration(MaterialDividerItemDecoration(
 			requireContext(),
 			MaterialDividerItemDecoration.VERTICAL,

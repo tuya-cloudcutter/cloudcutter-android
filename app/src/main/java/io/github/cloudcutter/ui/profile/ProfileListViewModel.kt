@@ -16,13 +16,22 @@ class ProfileListViewModel @Inject constructor(
 ) : DataViewModel<List<ProfileBase>>() {
 
 	override suspend fun loadDataImpl(): List<ProfileBase> {
-		// Classic profiles are not implemented yet, so only show Lightleak ones.
+		// Lightleak profiles can dump the flash, so they are listed first.
 		return profileRepository.getProfiles()
-			.filter { it.type == ProfileBase.Type.LIGHTLEAK }
-			.sortedBy { "${it.name} ${it.subName}" }
+			.sortedWith(
+				compareBy(
+					{ it.type != ProfileBase.Type.LIGHTLEAK },
+					{ it.name },
+					{ it.subName },
+				)
+			)
 	}
 
 	fun onProfileClicked(profile: ProfileBase) {
 		navigate(ProfileListFragmentDirections.actionMenuProfilesToMenuWork(profile.slug))
+	}
+
+	fun onBruteForceClicked() {
+		navigate(ProfileListFragmentDirections.actionMenuProfilesToMenuBruteforce())
 	}
 }

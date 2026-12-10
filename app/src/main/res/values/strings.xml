@@ -101,7 +101,19 @@
 	<string name="dump_empty">No dumps yet.\n\nRun Lightleak on a device to create a flash dump. It will appear here.</string>
 	<string name="dump_item_details">%1$s • %2$s • %3$s</string>
 	<string name="dump_share_error">Couldn\'t share the dump files.</string>
-	<string name="profile_list_note">Only Lightleak profiles are supported. Classic profiles are not implemented yet.</string>
+	<string name="profile_list_note">Pick a profile to run the exploit on one device, or use Brute force to try several profiles in a row.\n\nLightleak profiles can also dump the flash afterwards. Classic profiles only detach the device from the Tuya cloud.</string>
+
+	<string name="brute_force_title">Brute force</string>
+	<string name="brute_force_note">Tries the selected Lightleak profiles from top to bottom until the device responds. Keep the device in AP pairing mode; if an attempt fails, put it back into pairing mode and try again.</string>
+	<string name="brute_force_select_all">All</string>
+	<string name="brute_force_select_none">None</string>
+	<string name="brute_force_start">Start brute force</string>
+	<string name="brute_force_no_selection">Choose at least one profile.</string>
+	<string name="brute_force_trying">Attempt %1$d/%2$d: %3$s</string>
+	<string name="brute_force_profile_failed">Profile %1$s failed: %2$s</string>
+	<string name="brute_force_all_failed">None of the %1$d profiles worked.\n\nMake sure the device is in AP pairing mode, then try again - or select fewer profiles.</string>
+
+	<string name="message_classic_exploit_finished">Cloudcut finished. The device is now detached from the Tuya cloud and should be broadcasting its own setup AP again.\n\nThe new device keys were saved to:\n%1$s\n\nAndroid can\'t emulate the Tuya cloud (it requires TLS-PSK), so to finish onboarding the device onto your Wi-Fi, use the desktop tuya-cloudcutter tool with the saved device config.</string>
 
 	<plurals name="dump_item_files">
 		<item quantity="one">%d file</item>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) Kuba Szczodrzyński 2022-12-15.
+  -->
+
+<layout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="profile"
+			type="io.github.cloudcutter.data.model.ProfileBase" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?selectableItemBackground">
+
+		<com.mikepenz.iconics.view.IconicsImageView
+			android:id="@+id/icon"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="16dp"
+			app:iiv_color="?android:textColorPrimary"
+			app:iiv_size="28dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			tools:background="@android:drawable/ic_lock_power_off"
+			tools:layout_height="32dp"
+			tools:layout_width="32dp" />
+
+		<LinearLayout
+			android:id="@+id/text"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="16dp"
+			android:orientation="vertical"
+			android:paddingVertical="12dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toStartOf="@+id/selected"
+			app:layout_constraintStart_toEndOf="@+id/icon"
+			app:layout_constraintTop_toTopOf="parent">
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@{profile.name}"
+				android:textAppearance="?textAppearanceBodyLarge"
+				tools:text="Lightleak - BK7231N - Type 3 (IP) / Addr 4" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@{profile.subName}"
+				android:textAppearance="?textAppearanceBodySmall"
+				tools:text="lightleak-bk7231n-type3-addr4-ip" />
+		</LinearLayout>
+
+		<com.google.android.material.checkbox.MaterialCheckBox
+			android:id="@+id/selected"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginEnd="8dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+	</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

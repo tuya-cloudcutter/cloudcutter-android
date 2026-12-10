@@ -30,6 +30,19 @@
 		<action
 			android:id="@+id/action_menu_profiles_to_menu_work"
 			app:destination="@id/menu_exploit" />
+		<action
+			android:id="@+id/action_menu_profiles_to_menu_bruteforce"
+			app:destination="@id/menu_bruteforce" />
+	</fragment>
+
+	<fragment
+		android:id="@+id/menu_bruteforce"
+		android:name="io.github.cloudcutter.ui.bruteforce.BruteForceFragment"
+		android:label="@string/brute_force_title"
+		tools:layout="@layout/brute_force_fragment">
+		<action
+			android:id="@+id/action_menu_bruteforce_to_menu_work"
+			app:destination="@id/menu_exploit" />
 	</fragment>
 
 	<fragment
@@ -40,6 +53,21 @@
 		<argument
 			android:name="profileSlug"
 			app:argType="string" />
+		<argument
+			android:name="bruteForceSlugs"
+			app:argType="string"
+			app:nullable="true"
+			android:defaultValue="@null" />
+		<argument
+			android:name="bruteForceState"
+			app:argType="string"
+			app:nullable="true"
+			android:defaultValue="@null" />
+		<argument
+			android:name="storageDir"
+			app:argType="string"
+			app:nullable="true"
+			android:defaultValue="@null" />
 		<action
 			android:id="@+id/action_menu_work_to_menu_lightleak"
 			app:destination="@id/menu_lightleak"

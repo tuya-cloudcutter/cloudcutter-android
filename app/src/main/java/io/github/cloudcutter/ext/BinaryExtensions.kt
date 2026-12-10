@@ -28,6 +28,30 @@ fun getFinishToken(address: Int) = buildByteArray(
 	address,
 ).take(75).toByteArray()
 
+/**
+ * Parse an address from a profile JSON ("0x1B2EF" or a plain decimal number).
+ * Values are parsed as unsigned - RTL profiles use addresses above 0x7FFFFFFF.
+ */
+fun String.hexToInt(): Int {
+	val value = trim()
+	return when {
+		value.isEmpty() -> 0
+		value.startsWith("0x", ignoreCase = true) -> value.substring(2).toLong(16).toInt()
+		else -> value.toInt()
+	}
+}
+
+/**
+ * Convert an address to little-endian bytes, with trailing zero bytes removed,
+ * matching what the device expects inside the exploit payload.
+ */
+fun Int.toAddressBytes(length: Int): ByteArray {
+	val bytes = ByteArray(length) { (this ushr (8 * it)).toByte() }
+	var size = bytes.size
+	while (size > 0 && bytes[size - 1] == 0.toByte()) size--
+	return bytes.copyOf(size)
+}
+
 fun Int.toOffset(): Int = this.floorDiv(32) * 34 + this.mod(32)
 fun Int.toAddress(): Int = this.floorDiv(34) * 32 + this.mod(34)
 

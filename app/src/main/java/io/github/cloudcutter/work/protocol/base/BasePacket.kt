@@ -11,6 +11,12 @@ import java.nio.ByteOrder
 
 abstract class BasePacket : IPacket {
 
+	/**
+	 * Keys from [getJsonFields] which should be written as raw JSON literals
+	 * (e.g. `false`) instead of quoted strings.
+	 */
+	protected open fun getRawJsonFields(): Set<String> = emptySet()
+
 	override fun serialize(): ByteArray {
 		val buf = ByteBuffer.allocate(DGRAM_SIZE)
 		buf.order(ByteOrder.BIG_ENDIAN)
@@ -23,6 +29,7 @@ abstract class BasePacket : IPacket {
 		val jsonStart = buf.position()
 		val charsGlue = "\":\"".toByteArray()
 		val charsEscaped = "\"\\".toByteArray()
+		val rawFields = getRawJsonFields()
 		var first = true
 		buf.put('{'.code.toByte())
 		for ((key, value) in getJsonFields()) {
@@ -32,7 +39,12 @@ abstract class BasePacket : IPacket {
 
 			buf.put('"'.code.toByte())
 			buf.put(key.toByteArray())
-			buf.put(charsGlue)
+			if (key in rawFields) {
+				// A raw field is written as a JSON literal (e.g. `false`).
+				buf.put(':'.code.toByte())
+			} else {
+				buf.put(charsGlue)
+			}
 			for (byte in value) {
 				if (byte == 0x00.toByte())
 					throw IllegalArgumentException("JSON field may not contain null bytes")
@@ -40,7 +52,8 @@ abstract class BasePacket : IPacket {
 					buf.put('\\'.code.toByte())
 				buf.put(byte)
 			}
-			buf.put('"'.code.toByte())
+			if (key !in rawFields)
+				buf.put('"'.code.toByte())
 		}
 		buf.put('}'.code.toByte())
 		val jsonEnd = buf.position()
