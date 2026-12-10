@@ -81,6 +81,8 @@ dependencies {
     implementation "io.ktor:ktor-network:2.1.2"
     implementation "io.github.thanosfisherman.wifiutils:wifiutils:1.6.6"
 
-    debugImplementation "com.facebook.stetho:stetho:1.6.0"
-    debugImplementation "com.facebook.stetho:stetho-okhttp3:1.6.0"
+    // Stetho is initialized only in debug builds, but the classes are referenced in shared code,
+    // so the dependency has to be available when compiling the release variant too.
+    implementation "com.facebook.stetho:stetho:1.6.0"
+    implementation "com.facebook.stetho:stetho-okhttp3:1.6.0"
 }

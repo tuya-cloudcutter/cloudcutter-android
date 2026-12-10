@@ -18,7 +18,9 @@ class App : Application() {
 
 	override fun onCreate() {
 		super.onCreate()
-		Stetho.initializeWithDefaults(this)
+		if (BuildConfig.DEBUG) {
+			Stetho.initializeWithDefaults(this)
+		}
 
 		CaocConfig.Builder.create()
 			.backgroundMode(CaocConfig.BACKGROUND_MODE_SILENT)
