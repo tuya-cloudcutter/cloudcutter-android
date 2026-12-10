@@ -31,7 +31,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon :app:assembleRelease -x lintVitalRelease
+          ./gradlew --no-daemon :app:assembleRelease
 
       - name: Sign APK
         id: sign
