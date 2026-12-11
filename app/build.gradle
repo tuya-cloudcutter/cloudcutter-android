@@ -14,8 +14,8 @@ android {
         applicationId "io.github.cloudcutter"
         minSdk 21
         targetSdk 33
-        versionCode 62
-        versionName "0.6.2"
+        versionCode 63
+        versionName "0.6.3"
     }
 
     buildTypes {
