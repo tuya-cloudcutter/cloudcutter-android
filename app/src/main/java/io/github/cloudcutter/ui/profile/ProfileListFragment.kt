@@ -47,6 +47,9 @@ class ProfileListFragment : BaseFragment<ProfileListFragmentBinding>({ inflater,
 		}
 
 		vm.classicBlocked.observe(viewLifecycleOwner) {
+			if (it != true)
+				return@observe
+			vm.onClassicBlockedShown()
 			ClassicUnsupportedDialog(requireContext()) {
 				vm.hideClassicProfiles()
 				loadedShowClassicProfiles = false

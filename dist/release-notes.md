@@ -1,10 +1,13 @@
-Fork build of Cloudcutter Android 0.6.5. Built and published automatically by GitHub Actions on the `v0.6.5` tag; the **Source code** archives below are attached by GitHub for the tagged commit.
+Fork build of Cloudcutter Android 0.6.6. Built and published automatically by GitHub Actions on the `v0.6.6` tag; the **Source code** archives below are attached by GitHub for the tagged commit.
 
 The APK is signed with a throwaway key because this fork has no release signing secrets, so it is **not** an official release and will not upgrade over an APK signed with a different key (uninstall the old app first).
 
-## Fixed in 0.6.5
+## Fixed in 0.6.6
 
-- **Classic profile dialog now lists the recommended tools.** In 0.6.4 the dialog showed the explanation but the three tool buttons were missing, because `MaterialAlertDialogBuilder` ignores `setItems()` when a message is also set. The dialog now uses a custom layout with tappable rows.
+- **The Classic explanation no longer reopens on its own.** After you closed it or tapped **Hide Classic profiles**, the dialog came back every time you returned from Settings, because the trigger was a plain `LiveData` that was never reset. It is now a one-shot event, so it is shown exactly once per tap.
+- **The dialog lists the recommended tools.** In 0.6.4 the dialog showed the explanation but the three tool rows were missing, because `MaterialAlertDialogBuilder` ignores `setItems()` when a message is also set. 0.6.5 replaced them with a custom layout of tappable rows.
+
+Verified on a moto g54 5G (Android 15): profiles default to Lightleak-only, the Settings switch adds the Classic profiles, tapping one shows the explanation with three working links, **Hide Classic profiles** filters them out again and turns the switch off, and the dialog stays away after navigating to Settings and back.
 
 ## Correction to 0.6.3
 

@@ -49,6 +49,12 @@ class ProfileListViewModel @Inject constructor(
 		navigate(ProfileListFragmentDirections.actionMenuProfilesToMenuWork(profile.slug))
 	}
 
+	fun onClassicBlockedShown() {
+		// Only explain once - the dialog must not come back when the fragment
+		// is created again after returning from the settings screen.
+		classicBlocked.value = false
+	}
+
 	fun hideClassicProfiles() {
 		settings.showClassicProfiles = false
 	}
