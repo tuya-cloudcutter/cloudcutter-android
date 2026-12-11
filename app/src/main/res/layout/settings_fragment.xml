@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) Kuba Szczodrzyński 2022-10-2.
+  -->
+
+<ScrollView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:fillViewport="true">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:padding="16dp">
+
+		<com.google.android.material.switchmaterial.SwitchMaterial
+			android:id="@+id/showClassic"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="@string/settings_show_classic" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="8dp"
+			android:text="@string/settings_show_classic_summary"
+			android:textAppearance="?textAppearanceBodySmall" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="24dp"
+			android:text="@string/settings_tools_title"
+			android:textAppearance="?textAppearanceTitleMedium" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="12dp"
+			android:autoLink="web"
+			android:text="@string/settings_tool_tuya_cloudcutter"
+			android:textAppearance="?textAppearanceBodyMedium" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="12dp"
+			android:autoLink="web"
+			android:text="@string/settings_tool_lightleak"
+			android:textAppearance="?textAppearanceBodyMedium" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="12dp"
+			android:autoLink="web"
+			android:text="@string/settings_tool_tinytuya"
+			android:textAppearance="?textAppearanceBodyMedium" />
+	</LinearLayout>
+</ScrollView>

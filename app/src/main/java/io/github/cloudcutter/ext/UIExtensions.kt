@@ -4,8 +4,11 @@
 
 package io.github.cloudcutter.ext
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -33,6 +36,15 @@ inline fun <reified B : ViewBinding> ComponentActivity.viewBinding(
 	crossinline inflater: (LayoutInflater) -> B,
 ) = lazy(LazyThreadSafetyMode.NONE) {
 	inflater(layoutInflater)
+}
+
+fun Context.openUrl(url: String): Boolean {
+	return try {
+		startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+		true
+	} catch (e: ActivityNotFoundException) {
+		false
+	}
 }
 
 @ColorInt

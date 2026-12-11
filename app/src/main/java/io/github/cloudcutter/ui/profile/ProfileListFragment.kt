@@ -13,6 +13,7 @@ import com.google.android.material.divider.MaterialDividerItemDecoration
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.cloudcutter.databinding.ProfileListFragmentBinding
 import io.github.cloudcutter.ui.base.BaseFragment
+import io.github.cloudcutter.ui.dialogs.ClassicUnsupportedDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -23,6 +24,8 @@ class ProfileListFragment : BaseFragment<ProfileListFragmentBinding>({ inflater,
 }) {
 
 	override val vm: ProfileListViewModel by viewModels()
+
+	private var loadedShowClassicProfiles = false
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
@@ -43,6 +46,28 @@ class ProfileListFragment : BaseFragment<ProfileListFragmentBinding>({ inflater,
 			b.list.adapter = ProfileListAdapter(it, vm::onProfileClicked)
 		}
 
+		vm.classicBlocked.observe(viewLifecycleOwner) {
+			ClassicUnsupportedDialog(requireContext()) {
+				vm.hideClassicProfiles()
+				loadedShowClassicProfiles = false
+				loadData()
+			}.show()
+		}
+
+		loadedShowClassicProfiles = vm.showClassicProfiles
+		loadData()
+	}
+
+	override fun onResume() {
+		super.onResume()
+		// Coming back from the settings screen - the switch may have changed.
+		if (loadedShowClassicProfiles != vm.showClassicProfiles) {
+			loadedShowClassicProfiles = vm.showClassicProfiles
+			loadData()
+		}
+	}
+
+	private fun loadData() {
 		lifecycleScope.launch {
 			withContext(Dispatchers.IO) {
 				vm.loadData()
