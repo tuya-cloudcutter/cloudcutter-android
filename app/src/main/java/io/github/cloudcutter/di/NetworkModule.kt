@@ -12,6 +12,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import io.github.cloudcutter.BuildConfig
 import io.github.cloudcutter.Const.API_ENDPOINT
 import io.github.cloudcutter.data.api.ApiService
 import io.github.cloudcutter.ext.hasInternet
@@ -61,7 +62,11 @@ class NetworkModule {
 				}
 				throw error!!
 			}
-			.addNetworkInterceptor(StethoInterceptor())
+			.apply {
+				if (BuildConfig.DEBUG) {
+					addNetworkInterceptor(StethoInterceptor())
+				}
+			}
 			.build()
 
 	@Singleton

@@ -5,6 +5,8 @@
 package io.github.cloudcutter.ui.main
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.forEach
@@ -60,5 +62,19 @@ class MainActivity : AppCompatActivity(), CoroutineScope {
 
 	override fun onSupportNavigateUp(): Boolean {
 		return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
+	}
+
+	override fun onCreateOptionsMenu(menu: Menu): Boolean {
+		menuInflater.inflate(R.menu.menu_main, menu)
+		return true
+	}
+
+	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == R.id.action_settings) {
+			if (navController.currentDestination?.id != R.id.menu_settings)
+				navController.navigate(R.id.menu_settings)
+			return true
+		}
+		return super.onOptionsItemSelected(item)
 	}
 }

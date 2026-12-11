@@ -29,6 +29,10 @@ render.experimental.xml
 # Keystore files
 *.jks
 *.keystore
+*.idsig
+
+# Local APK/verify output (markdown notes in dist/ may still be committed)
+/dist/verify/
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json

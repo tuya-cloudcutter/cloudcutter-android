@@ -29,10 +29,19 @@ class ProfileClassic(
 	data,
 ) {
 
+	/**
+	 * Addresses are stored as hexadecimal strings ("0x1B2EF") in the profile JSON.
+	 * The `*_padding` fields are the number of filler bytes to send before the
+	 * address bytes, and they only apply when the matching address is present.
+	 */
 	data class Data(
-		@Json(name = "address_finish") val addressFinish: Int,
-		@Json(name = "address_ssid") val addressSsid: Int?,
-		@Json(name = "address_passwd") val addressPasswd: Int?,
-		@Json(name = "address_datagram") val addressDatagram: Int?,
+		@Json(name = "address_finish") val addressFinish: String,
+		@Json(name = "address_token") val addressToken: String?,
+		@Json(name = "address_token_padding") val addressTokenPadding: Int?,
+		@Json(name = "address_ssid") val addressSsid: String?,
+		@Json(name = "address_ssid_padding") val addressSsidPadding: Int?,
+		@Json(name = "address_passwd") val addressPasswd: String?,
+		@Json(name = "address_passwd_padding") val addressPasswdPadding: Int?,
+		@Json(name = "address_datagram") val addressDatagram: String?,
 	)
 }

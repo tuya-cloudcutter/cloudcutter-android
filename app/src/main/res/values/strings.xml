@@ -55,10 +55,15 @@
 	<string name="message_type_info">Note</string>
 	<string name="message_type_success">Success!</string>
 	<string name="message_type_warning">Warning</string>
+	<string name="message_warning_wifi_scan_empty">Wi-Fi scans keep returning no results.\n\nMake sure Location services are enabled and the required permissions are granted. Android also limits how often apps may scan for networks, so results can take a moment to appear.</string>
 	<string name="no">No</string>
 	<string name="ok">OK</string>
-	<string name="permission_denied_text">You have denied one or more required permissions to the app.\n\nPlease open Android settings and grant the permissions manually.</string>
+	<string name="permission_continue">Continue</string>
+	<string name="permission_denied_text">You have denied one or more required permissions to the app.\n\nPlease grant them in the app settings to continue.</string>
 	<string name="permission_denied_title">Permissions denied</string>
+	<string name="permission_open_settings">Open settings</string>
+	<string name="permission_rationale_text">Cloudcutter needs access to Location (and Nearby devices on Android 13 and newer) to scan for Wi-Fi networks and connect to the device.\n\nLocation services must also be turned on in the system settings.</string>
+	<string name="permission_rationale_title">Permissions required</string>
 	<string name="profile_info_title">Current profile</string>
 	<string name="profile_type_classic">Classic</string>
 	<string name="profile_type_lightleak">Lightleak</string>
@@ -87,4 +92,50 @@
 	<string name="work_state_title">Current state</string>
 	<string name="work_title">Configuring the device</string>
 	<string name="yes">Yes</string>
+
+	<string name="dump_action_delete">Delete dump</string>
+	<string name="dump_action_share">Share dump</string>
+	<string name="dump_delete_error">Couldn\'t delete the dump.</string>
+	<string name="dump_delete_text">Delete \"%1$s\"?\n\nThis will permanently remove the dump, profile and log files.</string>
+	<string name="dump_delete_title">Delete dump</string>
+	<string name="dump_empty">No dumps yet.\n\nRun Lightleak on a device to create a flash dump. It will appear here.</string>
+	<string name="dump_item_details">%1$s • %2$s • %3$s</string>
+	<string name="dump_share_error">Couldn\'t share the dump files.</string>
+	<string name="profile_list_note">Pick a profile to run the exploit on one device, or use Brute force to try several profiles in a row.\n\nLightleak profiles can dump the flash. Classic profiles can\'t run in this app - show them in Settings to see what to use instead.</string>
+
+	<string name="brute_force_title">Brute force</string>
+	<string name="brute_force_note">Tries the selected Lightleak profiles from top to bottom until the device responds. Keep the device in AP pairing mode; if an attempt fails, put it back into pairing mode and try again.</string>
+	<string name="brute_force_select_all">All</string>
+	<string name="brute_force_select_none">None</string>
+	<string name="brute_force_start">Start brute force</string>
+	<string name="brute_force_no_selection">Choose at least one profile.</string>
+	<string name="brute_force_trying">Attempt %1$d/%2$d: %3$s</string>
+	<string name="brute_force_profile_failed">Profile %1$s failed: %2$s</string>
+	<string name="brute_force_all_failed">None of the %1$d profiles worked.\n\nMake sure the device is in AP pairing mode, then try again - or select fewer profiles.</string>
+
+	<string name="message_classic_exploit_finished">Cloudcut finished. The device is now detached from the Tuya cloud and should be broadcasting its own setup AP again.\n\nThe new device keys were saved to:\n%1$s\n\nAndroid can\'t emulate the Tuya cloud (it requires TLS-PSK), so to finish onboarding the device onto your Wi-Fi, use the desktop tuya-cloudcutter tool with the saved device config.</string>
+
+	<string name="title_settings">Settings</string>
+	<string name="settings_show_classic">Show Classic profiles</string>
+	<string name="settings_show_classic_summary">This app can\'t run Classic profiles. They only detach a device from the Tuya cloud, finishing needs a computer, and they can\'t dump the flash at all. Showing them only lets you read which desktop tool to use - tapping one explains it again.</string>
+	<string name="settings_tools_title">Recommended desktop tools</string>
+	<string name="settings_tool_tuya_cloudcutter">tuya-cloudcutter (Linux with Docker or podman): detaches Classic devices, finishes onboarding and can flash custom firmware.\nhttps://github.com/tuya-cloudcutter/tuya-cloudcutter</string>
+	<string name="settings_tool_lightleak">lightleak (desktop): dumps the flash of BK7231 devices.\nhttps://github.com/tuya-cloudcutter/lightleak</string>
+	<string name="settings_tool_tinytuya">tinytuya: controls the device on your local network once it is onboarded.\nhttps://github.com/jasonacox/tinytuya</string>
+	<string name="classic_dialog_title">Classic profiles need a desktop tool</string>
+	<string name="classic_dialog_text">This app can\'t run Classic profiles.\n\nA Classic profile only detaches the device from the Tuya cloud. Finishing after that means impersonating the Tuya cloud over TLS-PSK, which Android doesn\'t support, so it has to be done on a computer. Classic profiles also can\'t dump the flash - only Lightleak profiles can, and those work in this app.\n\nUse one of these tools instead:</string>
+	<string name="classic_tool_tuya_cloudcutter_title">tuya-cloudcutter (Linux)</string>
+	<string name="classic_tool_tuya_cloudcutter_desc">Detaches Classic devices, finishes onboarding and can flash custom firmware.</string>
+	<string name="classic_tool_lightleak_title">lightleak (desktop)</string>
+	<string name="classic_tool_lightleak_desc">Dumps the flash of BK7231 devices.</string>
+	<string name="classic_tool_tinytuya_title">tinytuya</string>
+	<string name="classic_tool_tinytuya_desc">Controls the device on your local network after onboarding.</string>
+	<string name="classic_tool_open_error">Couldn\'t open the link - no browser available.</string>
+	<string name="classic_dialog_hide">Hide Classic profiles</string>
+	<string name="close">Close</string>
+
+	<plurals name="dump_item_files">
+		<item quantity="one">%d file</item>
+		<item quantity="other">%d files</item>
+	</plurals>
 </resources>
