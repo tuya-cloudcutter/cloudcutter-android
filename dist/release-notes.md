@@ -1,6 +1,10 @@
-Fork build of Cloudcutter Android 0.6.4. Built and published automatically by GitHub Actions on the `v0.6.4` tag; the **Source code** archives below are attached by GitHub for the tagged commit.
+Fork build of Cloudcutter Android 0.6.5. Built and published automatically by GitHub Actions on the `v0.6.5` tag; the **Source code** archives below are attached by GitHub for the tagged commit.
 
 The APK is signed with a throwaway key because this fork has no release signing secrets, so it is **not** an official release and will not upgrade over an APK signed with a different key (uninstall the old app first).
+
+## Fixed in 0.6.5
+
+- **Classic profile dialog now lists the recommended tools.** In 0.6.4 the dialog showed the explanation but the three tool buttons were missing, because `MaterialAlertDialogBuilder` ignores `setItems()` when a message is also set. The dialog now uses a custom layout with tappable rows.
 
 ## Correction to 0.6.3
 

@@ -124,9 +124,12 @@
 	<string name="settings_tool_tinytuya">tinytuya: controls the device on your local network once it is onboarded.\nhttps://github.com/jasonacox/tinytuya</string>
 	<string name="classic_dialog_title">Classic profiles need a desktop tool</string>
 	<string name="classic_dialog_text">This app can\'t run Classic profiles.\n\nA Classic profile only detaches the device from the Tuya cloud. Finishing after that means impersonating the Tuya cloud over TLS-PSK, which Android doesn\'t support, so it has to be done on a computer. Classic profiles also can\'t dump the flash - only Lightleak profiles can, and those work in this app.\n\nUse one of these tools instead:</string>
-	<string name="classic_tool_tuya_cloudcutter">tuya-cloudcutter (Linux) - detach and flash</string>
-	<string name="classic_tool_lightleak">lightleak - dump the flash</string>
-	<string name="classic_tool_tinytuya">tinytuya - control the device locally</string>
+	<string name="classic_tool_tuya_cloudcutter_title">tuya-cloudcutter (Linux)</string>
+	<string name="classic_tool_tuya_cloudcutter_desc">Detaches Classic devices, finishes onboarding and can flash custom firmware.</string>
+	<string name="classic_tool_lightleak_title">lightleak (desktop)</string>
+	<string name="classic_tool_lightleak_desc">Dumps the flash of BK7231 devices.</string>
+	<string name="classic_tool_tinytuya_title">tinytuya</string>
+	<string name="classic_tool_tinytuya_desc">Controls the device on your local network after onboarding.</string>
 	<string name="classic_tool_open_error">Couldn\'t open the link - no browser available.</string>
 	<string name="classic_dialog_hide">Hide Classic profiles</string>
 	<string name="close">Close</string>
